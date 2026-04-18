@@ -1,0 +1,24 @@
+services:
+  # Serviço principal
+  api:
+    build: .
+    container_name: library_control_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./libray.db:/app/libray.db
+    environment:
+      - PYTHONUNBUFFERED=1 # logs em tempo real no terminal
+    restart: unless-stopped # Reinicia automaticamente se o container cair
+
+  # Serviço para testes — só ativado com --profile test
+  tests:
+    build: .
+    container_name: library_control_tests
+    # Substitui o comando do Dockerfile
+    command: ["pytest", "tests/test_api.py", "-v"]
+    # Monta o projeto inteiro para acesso aos arquivos de teste
+    volumes:
+      - .:/app
+    profiles:
+      - test

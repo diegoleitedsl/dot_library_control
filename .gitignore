@@ -1,0 +1,15 @@
+# Cache Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Banco de dados
+*.db
+*.sqlite
+*.sqlite3
+
+# Cache geral
+*.cache
+.cache/
